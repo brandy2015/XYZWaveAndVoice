@@ -1,70 +1,83 @@
 # XYZWaveAndVoice
 
-<p align="center">
-  <img src="https://github.com/brandy2015/XYZWaveAndVoice/blob/main/Arts/demo2.gif?raw=true" alt="XYZWaveAndVoice" title="XYZWaveAndVoice" width="557"/>
-</p>
+[English](README.md) · [隐私说明](PRIVACY.md) · [更新记录](CHANGELOG.md)
 
-<p align="center">
-  <a href="https://github.com/brandy2015/XYZWaveAndVoice">
-    <img src="https://img.shields.io/cocoapods/v/XYZWaveAndVoice.svg?style=flat" alt="CocoaPods version badge" />
-  </a>
-  <a href="https://swift.org/package-manager/">
-    <img src="https://img.shields.io/badge/SPM-supported-DE5C43.svg?style=flat" alt="SPM supported" />
-  </a>
-  <a href="https://raw.githubusercontent.com/brandy2015/XYZWaveAndVoice/master/LICENSE">
-    <img src="https://img.shields.io/badge/license-MIT-black" alt="MIT License" />
-  </a>
-</p>
- 
+轻量 UIKit 声音波形视图，提供青蓝—紫罗兰渐变、多层柔光、半透明波带和音量平滑过渡。演示 App 使用 Apple Speech 实现实时转写。
 
-XYZWaveAndVoice 是一款强大的 iOS 库，专为语音识别和语音的显示化，该库简化了语音处理的集成，为语音启用的应用程序提供无缝的用户体验。
- ## 视频录屏
+<p align="center"><img src="Arts/wave-preview.png" width="320" alt="语音工作室界面的静态示意预览" /></p>
 
-观看 XYZWaveAndVoice 的演示视频：  
-[XYZWaveAndVoice 演示视频](https://github.com/brandy2015/XYZWaveAndVoice/blob/main/Arts/demo.mov)
-
-
-## Demo 示例代码，零帧起手
-[Demo 示例代码](https://github.com/brandy2015/XYZWaveAndVoice/blob/main/XYZWaveAndVoice/VoiceInputViewController.swift)
-
+*图片为静态示意预览，并非真机截图；示例文字为合成内容。*
 
 ## 功能
 
-- **语音转文本**: 准确地将语音转换为文本。
-- **轻松集成**: 简化将语音功能添加到 iOS 应用程序的过程。
-- **无缝的用户体验**: 提升语音启用的用户体验。
-- **声音波形可视化**: 在用户讲话时显示动态声音波形，提供语音输入的可视化表示。
+- 支持渐变配色、辉光强度、波形数量及线宽配置。
+- 音量快速响应、柔和回落，并限制单帧绘制量。
+- 深色自适应演示界面，包含开始/停止按钮和实时转写区域。
+- 同一条麦克风输入同时驱动转写和波形。
+- 点击开始后才申请权限，离开页面自动停止录音。
+- 示例支持系统“减弱动态效果”。
 
-## 系统要求
- 
+库目标仅导出 `XYZWaveformView`。语音识别位于 `XYZWaveAndVoice/VoiceInputViewController.swift` 示例中，当前没有实现说话人识别和声纹身份认证。
 
-- iOS 15.0+
-- Xcode 16.0+
-- Swift 5.0+
-- AVFoundation Framework
-- Speech Framework
+## 要求与安装
 
-## Installation
- 
-## CocoaPods
- 
-通过 CocoaPods 安装 XYZWaveAndVoice，请在您的 `Podfile` 中添加以下行：
- 
-```ruby
-pod 'XYZWaveAndVoice' 
+iOS 15+、Swift Package tools 5.5+；Xcode 需要支持手机的 iOS 版本。
+
+在 Xcode 的 Package Dependencies 添加：
 
 ```
- 
-## **Swift Package Manager (SPM)**
+https://github.com/brandy2015/XYZWaveAndVoice.git
+```
 
-通过 Swift Package Manager 安装 XYZWaveAndVoice，请将以下内容添加到您的 `Package.swift` 文件：
+选择 `main` 分支体验尚未发布的新视觉效果。CocoaPods：
+
+```ruby
+pod 'XYZWaveAndVoice'
+```
+
+已发布的 Pod 版本可能早于本次修改。使用当前源码：
+
+```ruby
+pod 'XYZWaveAndVoice', :git => 'https://github.com/brandy2015/XYZWaveAndVoice.git', :branch => 'main'
+```
+
+## 使用
 
 ```swift
-// In your Package.swift
-dependencies: [
-    .package(url: "https://github.com/brandy2015/XYZWaveAndVoice.git", .branch("main"))
-]
-.target(
-    name: "YourApp",
-    dependencies: ["XYZWaveAndVoice"]
-)
+import XYZWaveAndVoice
+
+let waveform = XYZWaveformView()
+waveform.backgroundColor = .clear
+waveform.waveColor = .systemCyan
+waveform.secondaryColor = .systemPurple
+waveform.glowIntensity = 0.65
+waveform.numberOfWaves = 5
+// 主线程每帧传入归一化音量。
+waveform.updateWithLevel(0.25)
+waveform.phaseShift = UIAccessibility.isReduceMotionEnabled ? 0 : -0.055
+```
+
+视图自身不启动动画定时器；由显示链接或音频 UI 更新循环驱动。波形数量非正或采样间距无效时跳过绘制，非有限音量值按静音处理。最多绘制 24 层，每层最多 1,024 个采样点。
+
+## 运行到 iPhone
+
+1. 打开 `XYZWaveAndVoice.xcodeproj`，演示工程无需安装 CocoaPods。
+2. 在 App target 的 Signing & Capabilities 中选择自己的 Team。公共工程不保存个人开发团队信息。
+3. 连接并解锁 iPhone，按系统提示完成信任和开发配置。
+4. 将手机选为运行目标，点击 Run。
+5. 点击 Start listening，允许麦克风和语音识别权限。示例默认 `en_US`，其他语言可修改控制器中的 locale。
+
+示例 Info.plist 已包含 `NSMicrophoneUsageDescription` 与 `NSSpeechRecognitionUsageDescription`；集成示例的其他 App 需自行配置。语音识别可能使用 Apple 服务器，详见[隐私说明](PRIVACY.md)。
+
+## 验证
+
+```sh
+xcodebuild -project XYZWaveAndVoice.xcodeproj -scheme XYZWaveAndVoice \
+  -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+```
+
+在 Xcode 中打开 `Package.swift`，选择已安装的 iOS 模拟器运行测试。回归用例覆盖有效音量、无效音量、异常绘制参数和极端外观配置。编译检查不能替代真机麦克风测试。
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。

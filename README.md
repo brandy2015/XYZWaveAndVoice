@@ -1,74 +1,87 @@
 # XYZWaveAndVoice
-- [中文版本](https://github.com/brandy2015/XYZWaveAndVoice/blob/main/README_CN.md)
-<p align="center">
-  <img src="https://github.com/brandy2015/XYZWaveAndVoice/blob/main/Arts/demo2.gif?raw=true" alt="XYZWaveAndVoice" title="XYZWaveAndVoice" width="557"/>
-</p>
 
-<p align="center">
-  <a href="https://github.com/brandy2015/XYZWaveAndVoice">
-    <img src="https://img.shields.io/cocoapods/v/XYZWaveAndVoice.svg?style=flat" alt="CocoaPods version badge" />
-  </a>
-  <a href="https://swift.org/package-manager/">
-    <img src="https://img.shields.io/badge/SPM-supported-DE5C43.svg?style=flat" alt="SPM supported" />
-  </a>
-  <a href="https://raw.githubusercontent.com/brandy2015/XYZWaveAndVoice/master/LICENSE">
-    <img src="https://img.shields.io/badge/license-MIT-black" alt="MIT License" />
-  </a>
-</p>
- 
+[中文](README_CN.md) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md)
 
-XYZWaveAndVoice is a powerful iOS library designed for voice recognition and voiceprint analysis. It enables developers to integrate advanced voice biometric features, such as speaker identification, speech-to-text conversion, and voiceprint-based security, into their iOS applications. 
+A lightweight UIKit waveform with cyan–violet gradients, layered glow, translucent ribbons and smooth audio response. The demo combines the view with Apple's Speech framework for live transcription.
 
-This library simplifies the integration of voice processing, providing a seamless user experience for voice-enabled applications.
+<p align="center"><img src="Arts/wave-preview.png" width="320" alt="Illustrative static preview of the voice studio interface" /></p>
 
-## Video Screen Recording
-
-Watch the video demonstration of XYZWaveAndVoice in action:  
-[XYZWaveAndVoice Demo Video](https://github.com/brandy2015/XYZWaveAndVoice/blob/main/Arts/demo.mov)
-
-Here’s a quick demo of how XYZWaveAndVoice works:
-
-![Demo](https://github.com/brandy2015/XYZWaveAndVoice/blob/main/Arts/demo.gif)
-
-
-## Demo Code
-[Demo Code VC](https://github.com/brandy2015/XYZWaveAndVoice/blob/main/XYZWaveAndVoice/VoiceInputViewController.swift)
+*Illustrative static preview, not a device screenshot. Sample text is synthetic.*
 
 ## Features
- 
-- **Speech-to-Text**: Accurately convert speech to text. 
-- **Easy Integration**: Simplifies the process of adding voice functionalities to iOS apps.
-- **Seamless UX**: Enhance voice-enabled user experiences.
-- **Sound Wave Visualization**: Display dynamic sound waves as the user speaks, providing a visual representation of the voice input.
+
+- Configurable gradient colors, glow, wave count and line widths.
+- Fast attack / gentle release smoothing and bounded rendering work.
+- Responsive dark demo with start/stop controls and a live transcript.
+- A single microphone input feeds recognition and waveform levels.
+- Permission requests only after tapping Start; recording stops when leaving the screen.
+- Reduced-motion support in the demo.
+
+The library target exports `XYZWaveformView` only. Speech recognition is demonstrated in `XYZWaveAndVoice/VoiceInputViewController.swift`. Speaker identification and biometric authentication are not implemented.
+
 ## Requirements
 
-- iOS 15.0+
-- Xcode 16.0+
-- Swift 5.0+
-- AVFoundation Framework（iOS）
-- Speech Framework（iOS）
+- iOS 15 or later.
+- Swift Package tools 5.5 or later; an Xcode version compatible with your device's iOS.
 
 ## Installation
- 
-## CocoaPods
- 
-To install XYZWaveAndVoice via CocoaPods, add the following line to your `Podfile`:
+
+### Swift Package Manager
+
+Add `https://github.com/brandy2015/XYZWaveAndVoice.git` in Xcode's package dependencies. Select `main` to try the unreleased visual update.
+
+### CocoaPods
 
 ```ruby
-pod 'XYZWaveAndVoice' 
-
+pod 'XYZWaveAndVoice'
 ```
- 
-## **Swift Package Manager (SPM)**
 
-To install XYZWaveAndVoice via Swift Package Manager, add the following to your `Package.swift` file:
+The published Pod version may predate the changes on `main`. To try the current source:
+
+```ruby
+pod 'XYZWaveAndVoice', :git => 'https://github.com/brandy2015/XYZWaveAndVoice.git', :branch => 'main'
+```
+
+## Usage
 
 ```swift
-// In your Package.swift
-dependencies: [
-    .package(url: "https://github.com/brandy2015/XYZWaveAndVoice.git", .branch("main"))
-]
-.target(
-    name: "YourApp",
-    dependencies: ["XYZWaveAndVoice"]
-)
+import XYZWaveAndVoice
+
+let waveform = XYZWaveformView()
+waveform.backgroundColor = .clear
+waveform.waveColor = .systemCyan
+waveform.secondaryColor = .systemPurple
+waveform.glowIntensity = 0.65
+waveform.numberOfWaves = 5
+
+// Supply normalized microphone levels on the main thread each display frame.
+waveform.updateWithLevel(0.25)
+waveform.phaseShift = UIAccessibility.isReduceMotionEnabled ? 0 : -0.055
+```
+
+The view does not schedule its own animation. Drive it with a display link or your audio UI update loop. Zero/negative wave counts and invalid sampling densities skip drawing; nonfinite audio levels are treated as silence. Rendering is capped at 24 layers and 1,024 samples per layer.
+
+## Run the demo on an iPhone
+
+1. Open `XYZWaveAndVoice.xcodeproj`. The demo does not require CocoaPods installation.
+2. Select the app target, then choose your own Team under Signing & Capabilities. Personal signing information is intentionally absent from the shared project.
+3. Connect and unlock your iPhone; complete the system's trust/developer setup if prompted.
+4. Select the iPhone as the run destination and press Run.
+5. Tap Start listening and grant microphone and speech permissions. The sample recognizer uses `en_US`; change its locale in the controller for another language.
+
+The included Info.plist supplies `NSMicrophoneUsageDescription` and `NSSpeechRecognitionUsageDescription`. Apps integrating the speech example must supply their own descriptions. Speech recognition may use Apple's servers; see [Privacy](PRIVACY.md).
+
+## Validation
+
+Unsigned device build:
+
+```sh
+xcodebuild -project XYZWaveAndVoice.xcodeproj -scheme XYZWaveAndVoice \
+  -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+```
+
+Open `Package.swift` in Xcode to run package tests on an installed iOS simulator. Regression tests cover valid amplitudes, invalid levels, invalid drawing settings and extreme styling values. Compilation checks do not replace a real microphone/device test.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

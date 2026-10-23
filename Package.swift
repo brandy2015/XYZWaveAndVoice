@@ -17,8 +17,11 @@ let package = Package(
         .target(
             name: "XYZWaveAndVoice",
             dependencies: [],
-            path: "XYZWaveAndVoice/Sources",
-            exclude: ["Tests"]
+            path: "XYZWaveAndVoice/Sources"
+        ),
+        .testTarget(
+            name: "XYZWaveAndVoiceTests",
+            dependencies: ["XYZWaveAndVoice"]
         )
          
     ]

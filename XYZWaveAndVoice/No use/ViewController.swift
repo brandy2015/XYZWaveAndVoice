@@ -2,7 +2,6 @@
 //  ViewController.swift
 //  XYZWaveAndVoice
 //
-//  Created by 张子豪 on 2025/2/16.
 //
 
 import UIKit

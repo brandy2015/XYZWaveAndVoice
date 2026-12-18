@@ -3,13 +3,13 @@ import UIKit
 @testable import XYZWaveAndVoice
 
 final class XYZWaveAndVoiceTests: XCTestCase {
-    func testAmplitudePreservesValidInput() {
+    @MainActor func testAmplitudePreservesValidInput() {
         let view = XYZWaveformView()
         view.updateWithLevel(0.5)
         XCTAssertEqual(view.amplitude, 1.5, accuracy: 0.001)
     }
 
-    func testInvalidLevelsAndMultipliersStayFinite() {
+    @MainActor func testInvalidLevelsAndMultipliersStayFinite() {
         let view = XYZWaveformView()
         for level: CGFloat in [.nan, .infinity, -.infinity, -1] {
             view.updateWithLevel(level)
@@ -21,7 +21,7 @@ final class XYZWaveAndVoiceTests: XCTestCase {
         XCTAssertEqual(view.amplitude, 0)
     }
 
-    func testInvalidDrawingConfigurationReturnsWithoutHanging() {
+    @MainActor func testInvalidDrawingConfigurationReturnsWithoutHanging() {
         let view = XYZWaveformView(frame: CGRect(x: 0, y: 0, width: 120, height: 40))
         let renderer = UIGraphicsImageRenderer(size: view.bounds.size)
         for spacing: CGFloat in [0, -1, .nan, .infinity, .leastNonzeroMagnitude] {
@@ -34,7 +34,7 @@ final class XYZWaveAndVoiceTests: XCTestCase {
             _ = renderer.image { _ in view.draw(view.bounds) }
         }
     }
-    func testGradientWaveRendersWithExtremePublicValues() {
+    @MainActor func testGradientWaveRendersWithExtremePublicValues() {
         let view = XYZWaveformView(frame: CGRect(x: 0, y: 0, width: 320, height: 160))
         view.numberOfWaves = Int.max
         view.primaryWaveLineWidth = .nan

@@ -85,3 +85,7 @@ Open `Package.swift` in Xcode to run package tests on an installed iOS simulator
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## SwiftPM / SPM
+
+从 `https://github.com/brandy2015/XYZWaveAndVoice.git` 选择 `spm-ios18` 分支，链接 `XYZWaveAndVoice` 并 `import XYZWaveAndVoice`。iOS/iPadOS 18+、Swift 6。详见 [SPM_SUPPORT.md](SPM_SUPPORT.md)。

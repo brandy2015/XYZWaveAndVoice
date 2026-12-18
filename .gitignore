@@ -17,3 +17,5 @@ Config/Local.xcconfig
 *.xcarchive
 *.ipa
 *.xcresult
+.build/
+.swiftpm/

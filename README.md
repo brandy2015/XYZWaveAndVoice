@@ -1,6 +1,12 @@
 # XYZWaveAndVoice
 
-[中文](README_CN.md) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md)
+## 当前维护方式 / Maintained distribution
+
+ 只维护 Swift Package Manager。Xcode → Add Package Dependencies，使用 `https://github.com/brandy2015/XYZWaveAndVoice.git`，选择 **Branch: `main`**，链接 `XYZWaveAndVoice`。最低 iOS/iPadOS 18，使用 Swift 6 语言模式。现有应用应提交 `Package.resolved`，并移除同一产品及共有依赖的 CocoaPods 链接，避免重复链接。
+
+ SwiftPM is the only maintained distribution. Add the URL above using the `main` branch and select `XYZWaveAndVoice`. Existing CocoaPods releases and tags remain available but receive no new updates. Any CocoaPods instructions below are historical only. [Historical source](https://github.com/brandy2015/XYZWaveAndVoice/tree/ca79ce17f78fb92c2236e852afa2520286a810d9) · [SwiftPM details](SPM_SUPPORT.md).
+
+ [中文](README_CN.md) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md)
 
 A lightweight UIKit waveform with cyan–violet gradients, layered glow, translucent ribbons and smooth audio response. The demo combines the view with Apple's Speech framework for live transcription.
 
@@ -30,8 +36,7 @@ The library target exports `XYZWaveformView` only. Speech recognition is demonst
 
 Add `https://github.com/brandy2015/XYZWaveAndVoice.git` in Xcode's package dependencies. Select `main` to try the unreleased visual update.
 
-### CocoaPods
-
+### CocoaPods（历史资料，不再维护）
 ```ruby
 pod 'XYZWaveAndVoice'
 ```
@@ -88,4 +93,4 @@ MIT. See [LICENSE](LICENSE).
 
 ## SwiftPM / SPM
 
-从 `https://github.com/brandy2015/XYZWaveAndVoice.git` 选择 `spm-ios18` 分支，链接 `XYZWaveAndVoice` 并 `import XYZWaveAndVoice`。iOS/iPadOS 18+、Swift 6。详见 [SPM_SUPPORT.md](SPM_SUPPORT.md)。
+从 `https://github.com/brandy2015/XYZWaveAndVoice.git` 选择 `main` 分支，链接 `XYZWaveAndVoice` 并 `import XYZWaveAndVoice`。iOS/iPadOS 18+、Swift 6。详见 [SPM_SUPPORT.md](SPM_SUPPORT.md)。

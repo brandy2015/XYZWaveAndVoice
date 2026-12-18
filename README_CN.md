@@ -1,6 +1,12 @@
 # XYZWaveAndVoice
 
-[English](README.md) · [隐私说明](PRIVACY.md) · [更新记录](CHANGELOG.md)
+## 当前维护方式 / Maintained distribution
+
+ 只维护 Swift Package Manager。Xcode → Add Package Dependencies，使用 `https://github.com/brandy2015/XYZWaveAndVoice.git`，选择 **Branch: `main`**，链接 `XYZWaveAndVoice`。最低 iOS/iPadOS 18，使用 Swift 6 语言模式。现有应用应提交 `Package.resolved`，并移除同一产品及共有依赖的 CocoaPods 链接，避免重复链接。
+
+ SwiftPM is the only maintained distribution. Add the URL above using the `main` branch and select `XYZWaveAndVoice`. Existing CocoaPods releases and tags remain available but receive no new updates. Any CocoaPods instructions below are historical only. [Historical source](https://github.com/brandy2015/XYZWaveAndVoice/tree/ca79ce17f78fb92c2236e852afa2520286a810d9) · [SwiftPM details](SPM_SUPPORT.md).
+
+ [English](README.md) · [隐私说明](PRIVACY.md) · [更新记录](CHANGELOG.md)
 
 轻量 UIKit 声音波形视图，提供青蓝—紫罗兰渐变、多层柔光、半透明波带和音量平滑过渡。演示 App 使用 Apple Speech 实现实时转写。
 
